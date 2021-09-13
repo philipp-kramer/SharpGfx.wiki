@@ -38,3 +38,8 @@ The following code demonstrates a hello triangle program.
             window.Run(60);
         }
     }
+
+When started, navigation works as follows:
+* Mouse: look around
+* Num-block 2468: move in axis direction
+* Num-block 05: zoom out and in
