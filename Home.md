@@ -1,4 +1,8 @@
+This graphics framework is geared towards OpenGL and is used in an introductory lecture on computer graphics. It is designed to abstract from the specific graphics package used, although some fundamental OpenGL concepts come through in the API of this framework to keep the implementation simple and prevent any impact on performance. From the usage point of view, the framework has some similarity to the three.js graphics framework. Currently there is only one specific low-level graphics API supported, namely OpenTK that is a .NET wrapper for OpenGL.
+
 The following code demonstrates a hello triangle program.
+
+    using SharpGfx.OpenTK;
 
     public class TriangleRendering : CameraRendering
     {
