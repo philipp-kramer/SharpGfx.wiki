@@ -2,6 +2,8 @@ This graphics framework is geared towards OpenGL and is used in an introductory 
 
 The following code demonstrates a complete hello triangle program.
 
+[[/images/triangle.PNG]] 
+
     using SharpGfx.OpenTK;
 
 _// a rendering is a view into a 3d scene that can be displayed in a window_
@@ -46,7 +48,7 @@ _// size defines the width and height of the rendering_
         internal static void Main()
         {
 
-_// The Otk prefix refers to the Device and Window implementation using OpenTK_
+_// the Otk prefix refers to the Device and Window implementation using OpenTK_
 
             var size = new System.Drawing.Size(1024, 640);
             var device = new OtkDevice();
