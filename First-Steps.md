@@ -2,27 +2,27 @@ The following code demonstrates a complete hello triangle program.
 
 [[/images/triangle.PNG]] 
 
-    using SharpGfx.OpenTK;
+    using SharpGfx;
+    using SharpGfx.Primitives;
+    using SharpGfx.OpenGL;
+
 
 _// a rendering is a view into a 3d scene that can be displayed in a window_
 
 _// inheriting from CameraRendering adds the camera navigation possibility described below_
 
-    public class TriangleRendering : CameraRendering
+    public class TriangleRendering : Rendering
     {
 
 _// device encapsulates backend specific functionality_
 
 _// size defines the width and height of the rendering_
 
-        public TriangleRendering(
-            Device device, 
-            Size size) 
+        public TriangleRendering(Device device, IVector2 size)
             : base(
                 device,                       // abstract device
                 size,                         // rendering size
-                device.Color3(0.2f, 0, 0.2f), // ambient color
-                device.World.Point3(0, 0, 2)) // camera position
+                device.Color3(0.2f, 0, 0.2f)) // ambient color
         {
 
 // the corners of the triangle in local coordinates
@@ -34,10 +34,11 @@ _// size defines the width and height of the rendering_
                  0.0f,  0.5f, 0.0f
             };
             var triangle = device.Object(
-                device.World,                                   // this is a safety concept that will be discussed later
-                new UniformMaterial(device.Color4(1, 0, 0, 0)), // the material describes the appearance of the object
-                ("positionIn", vertices, 3));                   // information about the triangle relating directly to OpenGL shader code
-            Scene.Add(triangle);                                // Scene is a property of the super class Rendering containing all objects to be rendered
+                device.World,            // this is a safety concept that will be discussed later
+                "triangle",              // debug information
+                new DirectMaterial(device, device.Color4(1, 0, 0, 0)), // the material describes the appearance of the object
+                new VertexAttribute("positionIn", vertices, 3));       // information about the triangle relating directly to OpenGL shader code
+            Scene.Add(triangle);                                       // Scene is a property of the super class Rendering containing all objects to be rendered
         }
     }
 
@@ -46,18 +47,17 @@ _// size defines the width and height of the rendering_
         internal static void Main()
         {
 
-_// the Otk prefix refers to the Device and Window implementation using OpenTK_
+// the Ogl prefix refers to the Device and Window implementation based directly on OpenGL
 
-            var size = new System.Drawing.Size(1024, 640);
-            var device = new OtkDevice();
+            var size = Window.Screen.Vector2(1024, 640);
+            var device = new OglDevice();
 
-            using var window = new OtkWindow(size, "Demo", false);
+            var window = new OglWindow("Demo", size);
 
-_// the window creation also sets up the OpenGL context needed by the rendering_
+// the window creation also sets up the OpenGL context needed by the rendering_
 
             using var rendering = new TriangleRendering(device, size);
-            window.Rendering = rendering;
-            window.Run(60);
+            window.Show(rendering);
         }
     }
 
