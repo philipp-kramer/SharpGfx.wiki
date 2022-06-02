@@ -7,4 +7,4 @@ The following pictures are snapshots of 3D visualizations from student projects 
 [[/images/beach_scene.PNG]] 
 
 ### Visualizer
-[[/images/Vizualizer.PNG]] 
+[[/images/Visualizer.PNG]] 
