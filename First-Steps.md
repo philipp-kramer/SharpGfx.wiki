@@ -63,6 +63,7 @@ _// size defines the width and height of the rendering_
     }
 
 When started, navigation works as follows:
-* Mouse: look around
+* Mouse move with left button pressed: look around
+* Mouse wheel: zoom out and in
 * Num-block 2468: move in axis direction
 * Num-block 05: zoom out and in
