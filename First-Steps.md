@@ -5,6 +5,7 @@ The following code demonstrates a complete hello triangle program.
     using SharpGfx;
     using SharpGfx.Primitives;
     using SharpGfx.OpenGL;
+    using SharpGfx.OpenGL.Shading;
 
 
 _// a rendering is a view into a 3d scene that can be displayed in a window_
