@@ -67,3 +67,5 @@ When started, navigation works as follows:
 * Mouse wheel: zoom out and in
 * Num-block 2468: move in axis direction
 * Num-block 05: zoom out and in
+
+Reference packages SharpGfx.OpenGL and SharpGfx.OpenGL.Shading - on Windows, this is sufficient.
