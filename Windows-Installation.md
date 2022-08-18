@@ -1,0 +1,1 @@
+Assuming you are having a VisualStudio or VS Code development environment and setup a C# project, just use the `SharpGfx.OpenTK` package and NOT the `SharpGfx.OpenGL` package and there is nothing more to setup.
