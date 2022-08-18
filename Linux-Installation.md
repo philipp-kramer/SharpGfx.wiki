@@ -1,0 +1,54 @@
+# Installation Guide
+
+Tested with Debian 11 & KDE Plasma.
+
+## Install dotnet 6
+
+Follow the instructions on 
+https://docs.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website 
+or run the following commands in a terminal using administrative rights
+
+    wget https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+    dpkg -i packages-microsoft-prod.deb
+    apt-get update
+    apt-get install -y dotnet-sdk-6.0
+
+## Install Visual Studio Code
+
+Follow the instructions on https://code.visualstudio.com/. Inside VS Code install the C# extension from Microsoft, you will also need to create launch and tasks configurations for a comfortable development experience.
+
+## Basic Installation Test
+
+* Create a test folder and run the following commands to create and build a test project in the terminal.
+
+        dotnet new console
+        dotnet restore
+        dotnet build
+        dotnet run
+
+* Open it in VS Code using the following command.
+
+        code .
+
+
+## Install necessary dependencies for SharpGfx:
+
+* Run `apt-get install -y libglfw3-dev` in the terminal to add the necessary OpenGL dependencies.
+* Run the following commands in the terminal to add the SharpGfx packages.
+
+        dotnet add package SharpGfx.OpenGL
+        dotnet add package SharpGfx.OpenGL.Shading
+
+* Replace the `Program.cs` contents with the C# code of the First Steps page and build it.
+* Go to the `bin/Debug/net6.0` folder, create a sub-folder x64 and put the provided OpenGL.dll file into it of which you either got access to a already built version or you need to build it yourself following the last section of this tutorial.
+* Run the test program pressing F5, it should open a window showing a triangle.
+
+## If needed, build OpenGL wrapper in VS Code
+
+* Get VS Code and install it. Within VS Code, activate the C++ extension from Microsoft. Install a C++ compiler if not available.
+* Run `apt-get install -y mesa-utils libglfw3-dev` in the terminal.
+* Create a local project folder and copy the .cpp and .h source files from https://github.com/philipp-kramer/SharpGfx/tree/main/OpenGL  into it. Open this folder in VS Code.
+* Go to https://glad.dav1d.de/ and generate glad files selecting OpenGL version 4.5. Put `glad.c` next in the project folder. Put the glad include folder containing the subfolders glad and KHR in the project folder. 
+* Create a `.vscode` folder and move the `tasks.json` file into it. 
+* Open the `.cpp` file and build the project with the menu Terminal / Run Build Task…
+* Rename the file to `OpenGL.dll`.
