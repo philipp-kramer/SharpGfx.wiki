@@ -34,11 +34,7 @@ Follow the instructions on https://code.visualstudio.com/. Inside VS Code instal
 ## Install necessary dependencies for SharpGfx:
 
 * Run `apt-get install -y libglfw3-dev` in the terminal to add the necessary OpenGL dependencies.
-* Run the following commands in the terminal to add the SharpGfx packages.
-
-        dotnet add package SharpGfx.OpenGL
-        dotnet add package SharpGfx.OpenGL.Shading
-
+* Run `dotnet add package SharpGfx.OpenGL` in the terminal to add the SharpGfx packages.
 * Replace the `Program.cs` contents with the C# code of the First Steps page and build it.
 * Go to the `bin/Debug/net6.0` folder, create a sub-folder x64 and put the provided OpenGL.dll file into it of which you either got access to a already built version or you need to build it yourself following the last section of this tutorial.
 * Run the test program pressing F5, it should open a window showing a triangle.
