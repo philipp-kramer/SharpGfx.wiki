@@ -4,7 +4,7 @@
 
 ### [Linux Installation](/philipp-kramer/SharpGfx/wiki/Linux-Installation)
 
-### [First Steps](com/philipp-kramer/SharpGfx/wiki/First-Steps)
+### [First Steps](philipp-kramer/SharpGfx/wiki/First-Steps)
 
 ### [FlyCamera](/philipp-kramer/SharpGfx/wiki/FlyCamera)
 
