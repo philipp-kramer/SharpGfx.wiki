@@ -9,14 +9,14 @@ _// Reference package SharpGfx.OpenTK on Windows_
     using SharpGfx;
     using SharpGfx.Primitives;
     using SharpGfx.OpenGL; // ...OpenTK on Windows
-    using SharpGfx.OpenGL.Shading;
+    using SharpGfx.OpenGL.Shading; // dito
 
 // a rendering is a view into a 3d scene that can be displayed in a window
 
     public class TriangleRendering : CameraRendering
     {
 
-// device encapsulates backend specific functionality
+// device encapsulates implementation specific functionality
 
 // size defines the width and height of the rendering
 
@@ -40,8 +40,8 @@ _// Reference package SharpGfx.OpenTK on Windows_
                 device.World,            // this is a safety concept that will be discussed later
                 "triangle",              // debug information
                 new UniformMaterial(device, device.Color4(1, 0, 0, 0)), // the material describes the appearance of the object
-                new VertexAttribute("positionIn", vertices, 3));       // information about the triangle relating directly to OpenGL shader code
-            Scene.Add(triangle);                                       // Scene is a property of the super class Rendering containing all objects to be rendered
+                new VertexAttribute("positionIn", vertices, 3));        // information about the triangle relating directly to OpenGL shader code
+            Scene.Add(triangle);                                        // Scene is a property of the super class Rendering containing all objects to be rendered
         }
     }
 
