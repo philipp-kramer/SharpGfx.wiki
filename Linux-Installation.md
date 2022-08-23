@@ -2,7 +2,7 @@
 
 Tested with Debian 11 & KDE Plasma.
 
-## Install dotnet 6
+## Preparation: Installation of dotnet 6
 
 Follow the instructions on 
 https://docs.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website 
@@ -13,11 +13,11 @@ or run the following commands in a terminal using administrative rights
     apt-get update
     apt-get install -y dotnet-sdk-6.0
 
-## Install Visual Studio Code
+## Preparation: Installation of Visual Studio Code
 
 Follow the instructions on https://code.visualstudio.com/. Inside VS Code install the C# extension from Microsoft, you will also need to create launch and tasks configurations for a comfortable development experience.
 
-## Basic Installation Test
+## Preparation: Basic Installation Test
 
 * Create a test folder and run the following commands to create and build a test project in the terminal.
 
