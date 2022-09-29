@@ -2,23 +2,19 @@ The following code demonstrates a complete hello triangle program.
 
 [[/images/triangle.PNG]] 
 
-_// Reference package SharpGfx.OpenGL on Linux_
-
-_// Reference package SharpGfx.OpenTK on Windows_
+    // It is sufficient to reference package SharpGfx.OpenTK, the other needed packages will be included automatically
 
     using SharpGfx;
     using SharpGfx.Primitives;
-    using SharpGfx.OpenGL; // ...OpenTK on Windows
-    using SharpGfx.OpenGL.Shading; // dito
+    using SharpGfx.OpenTK;
+    using SharpGfx.OpenGL.Shading;
 
-// a rendering is a view into a 3d scene that can be displayed in a window
+    // a rendering is a view into a 3d scene that can be displayed in a window
 
     public class TriangleRendering : CameraRendering
     {
-
-// device encapsulates implementation specific functionality
-
-// size defines the width and height of the rendering
+        // device encapsulates implementation specific functionality
+        // size defines the width and height of the rendering
 
         public TriangleRendering(Device device, IVector2 size, Camera camera)
             : base(
@@ -28,8 +24,7 @@ _// Reference package SharpGfx.OpenTK on Windows_
                 camera) // ambient color
         {
 
-// the corners of the triangle in local coordinates
-
+            // the corners of the triangle in local coordinates
             float[] vertices =
             {
                 -0.5f, -0.5f, 0.0f, 
@@ -49,17 +44,13 @@ _// Reference package SharpGfx.OpenTK on Windows_
     {
         internal static void Main()
         {
-
-// the Ogl prefix refers to the Device and Window implementation based directly on OpenGL
-
             var size = Window.Screen.Vector2(1024, 640);
-            var device = new OglDevice(); // ...OtkDevice on Windows
+            var device = new OtkDevice();
 
             var camera = new FlyCamera(device.World, device.World.Origin3() + 5 * device.World.Unit3Z);
-            var window = new OglWindow("Demo", size, camera); // ...OtkWindow on Windows
+            using var window = new OtkWindow("Demo", size, camera);
 
-// the window creation also sets up the OpenGL context needed by the rendering_
-
+            // the window creation also sets up the OpenGL context needed by the rendering
             using var rendering = new TriangleRendering(device, size, camera);
             window.Show(rendering);
         }
