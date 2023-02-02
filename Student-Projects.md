@@ -6,8 +6,20 @@ The following pictures are snapshots of 3D visualizations from student projects 
 ### Beach Scene
 [[/images/beach_scene.PNG]] 
 
-### Visualizer
+### 3D Function Plot
 [[/images/Visualizer.PNG]] 
 
 ### Floating Chests
-![water](https://user-images.githubusercontent.com/82379414/209816343-47370768-4cc6-44f1-99cf-170e16f1f483.png)
+[[/images/water.png]] 
+
+### Low-Poly Terrain
+[[/images/perlin.png]] 
+
+### Rubik's-Cube
+[[/images/rubik.png]] 
+
+### Earth with Atmosphere
+[[/images/earth.png]] 
+
+### Obj-Parser
+[[/images/obj_parser.png]] 
