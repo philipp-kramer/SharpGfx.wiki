@@ -1,5 +1,7 @@
 # Installation Guide
 
+Either use SharpGfx.OpenGL.OpenTK and you should be able to use it under Linux without any special installation procedure, just as under Windows. Alternatively you can use SharpGfx.OpenGL.Native; in which case you need to perform something like the following setup procedure.
+
 Tested with Debian 11 & KDE Plasma.
 
 ## Preparation: Installation of dotnet 6
@@ -11,7 +13,7 @@ or run the following commands in a terminal using administrative rights
     wget https://packages.microsoft.com/config/debian/11/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
     dpkg -i packages-microsoft-prod.deb
     apt-get update
-    apt-get install -y dotnet-sdk-6.0
+    apt-get install -y dotnet-sdk-7.0
 
 ## Preparation: Installation of Visual Studio Code
 
