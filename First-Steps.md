@@ -18,19 +18,19 @@ The following code demonstrates a complete hello triangle program.
 
         public TriangleRendering(OpenGlDevice device, Camera camera)
             : base(
-                device,                            // abstract device
-                device.Color3(0.2f, 0, 0.2f),    // ambient color
+                device,                       // abstract device
+                device.Color3(0.2f, 0, 0.2f), // ambient color
                 camera)
         {
-            float[] vertices =                                                // the corners of the triangle in local coordinates
+            float[] vertices =                                              // the corners of the triangle in local coordinates
             {
                 -0.5f, -0.5f, 0.0f,
                 0.5f, -0.5f, 0.0f,
                 0.0f,  0.5f, 0.0f
             };
-            var body = device.Body(                                            // a body defines the apprearance of an object
-                new EmissiveMaterial(device.GL, device.Color4(1, 0, 0, 0)),    // the material describes the appearance of the object
-                new PositionVa(vertices, 3));                                // vertex positions used in OpenGL shader code
+            var body = device.Body(                                         // a body defines the apprearance of an object
+                new EmissiveMaterial(device.GL, device.Color4(1, 0, 0, 0)), // the material describes the appearance of the object
+                new PositionVa(vertices, 3));                               // vertex positions used in OpenGL shader code
             var instance = device.Instance(device.World, "triangle", body); // a body can be place into the world by making an instance out of it
             // instances can be rotated, scaled and translated by e.g. instance.Scale(3);
             Scene.Add(instance); // Scene is a property of the indirect super class Rendering containing all objects to be rendered
