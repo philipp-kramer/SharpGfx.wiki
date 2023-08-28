@@ -28,7 +28,7 @@ The following code demonstrates a complete hello triangle program.
                 0.5f, -0.5f, 0.0f,
                 0.0f,  0.5f, 0.0f
             };
-            var body = device.Body(                                         // a body defines the apprearance of an object
+            var body = device.Body(                                         // a body defines the appearance of an object
                 new EmissiveMaterial(device.GL, device.Color4(1, 0, 0, 1)), // the material describes the appearance of the object
                 new GlPositionBodyAttribute(vertices, 3));                               // vertex positions used in OpenGL shader code
             var instance = device.Instance(device.World, "triangle", body); // a body can be place into the world by making an instance out of it
