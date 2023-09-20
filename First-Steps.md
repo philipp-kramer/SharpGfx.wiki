@@ -22,16 +22,16 @@ The following code demonstrates a complete hello triangle program.
                 device.Color3(0.2f, 0, 0.2f), // ambient color
                 camera)
         {
-            float[] vertices =                                              // the corners of the triangle in local coordinates
+            float[] vertices = // the corners of the triangle in local coordinates
             {
                 -0.5f, -0.5f, 0.0f,
                 0.5f, -0.5f, 0.0f,
                 0.0f,  0.5f, 0.0f
             };
-            var body = device.Surface(                                         // a body defines the appearance of an object
-                new EmissiveMaterial(device.GL, device.Color4(1, 0, 0, 1)), // the material describes the appearance of the object
-                new GlPositionSurfaceAttribute(vertices));                               // vertex positions used in OpenGL shader code
-            var instance = device.Instance(device.World, "triangle", body); // a body can be place into the world by making an instance out of it
+            var surface = device.Surface(                                      // a surface defines the appearance of an object
+                new EmissiveMaterial(device.GL, device.Color4(1, 0, 0, 1)),    // the material describes the appearance of the object
+                new GlPositionSurfaceAttribute(vertices));                     // vertex positions used in OpenGL shader code
+            var instance = device.Instance(device.World, "triangle", surface); // a surface can be placed into the world by making an instance out of it
             // instances can be rotated, scaled and translated by e.g. instance.Scale(3);
             Scene.Add(instance); // Scene is a property of the indirect super class Rendering containing all objects to be rendered
         }
